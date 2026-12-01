@@ -1,26 +1,27 @@
 {
-    "package_name": "Vocal Trim",
-    "id": "com.fedetrillo.vocaltrim",
-    "title": "Vocal Trim",
-    "name": "Vocal Trim",
-    "version": "1.0.2",
-    "manufacturer": "Fede Trillo",
-    "contact": "fedetrillo@gmail.com",
-    "description": "Vocal riding without drawing a single point. Vocal Trim reads your vocal and writes Trim automation that evens out the phrases, keeps natural endings and tames loud consonants, like an engineer on the fader. See it before and after, then write it in one click. Getting-started guide, 7 languages.",
-    "categories": [
-        "Mixing & Mastering",
-        "Workflow"
-    ],
-    "icon": "icon.png",
-    "sdk_version": "3.1.2",
-    "min_luna_version": "3.1.2",
-    "engines": [
-        "luna"
-    ],
-    "html": "index.html",
-    "target": "window",
-    "floating": true,
-    "show_with_session": true,
-    "width": 960,
-    "height": 720
+  "package_name": "Vocal Trim",
+  "id": "com.fedetrillo.vocaltrim",
+  "title": "Vocal Trim",
+  "name": "Vocal Trim",
+  "version": "1.1.0",
+  "manufacturer": "Fede Trillo",
+  "contact": "fedetrillo@gmail.com",
+  "description": "Vocal riding without drawing a single point. Vocal Trim reads your vocal and writes Trim automation that evens out the phrases, keeps natural endings and tames loud consonants, like an engineer on the fader. See it before and after, then write it in one click. Getting-started guide, 7 languages.",
+  "categories": [
+    "Mixing & Mastering",
+    "Workflow"
+  ],
+  "icon": "icon.png",
+  "sdk_version": "3.1.2",
+  "min_luna_version": "3.1.2",
+  "engines": [
+    "luna"
+  ],
+  "html": "index.html",
+  "target": "window",
+  "floating": true,
+  "show_with_session": true,
+  "width": 960,
+  "height": 720,
+  "unload_on_close": true
 }

@@ -5,7 +5,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const R = window.Rider;
-  const VERSION = '1.0.2';
+  const VERSION = '1.1.0';
   const KEY = 'com.fedetrillo.vocaltrim.';
   const store = {
     get: (k) => { try { return JSON.parse(localStorage.getItem(KEY + k)); } catch { return null; } },
@@ -75,10 +75,16 @@
     box.querySelector('.kl').textContent = label;
     const svg = box.querySelector('svg'), kv = box.querySelector('.kv');
     const pt = (deg, r) => { const rad = (deg - 90) * Math.PI / 180; return [20 + r * Math.cos(rad), 20 + r * Math.sin(rad)]; };
-    const arc = (from, to) => { const [x1, y1] = pt(from, 15), [x2, y2] = pt(to, 15); return `M${x1.toFixed(2)} ${y1.toFixed(2)}A15 15 0 ${to - from > 180 ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`; };
+    const arc = (from, to, r = 15) => { const [x1, y1] = pt(from, r), [x2, y2] = pt(to, r); return `M${x1.toFixed(2)} ${y1.toFixed(2)}A${r} ${r} 0 ${to - from > 180 ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`; };
     const paint = () => {
       const frac = (value - min) / (max - min || 1), a = -135 + frac * 270, [px, py] = pt(a, 10);
-      svg.innerHTML = `<path d="${arc(-135, 135)}" class="ktrack"/>${frac > 0.003 ? `<path d="${arc(-135, a)}" class="kval"/>` : ''}<line x1="20" y1="20" x2="${px.toFixed(2)}" y2="${py.toFixed(2)}" class="kptr"/>`;
+      if (document.documentElement.dataset.skin === 'luna') {
+        // Skin 1: compact LUNA-style knob. Knurled rim outside, value ring inside, cap in the middle.
+        const [qx, qy] = pt(a, 3), [px2, py2] = pt(a, 8.2);
+        svg.innerHTML = `<circle cx="20" cy="20" r="18.6" class="lk-rim"/><circle cx="20" cy="20" r="18.6" class="lk-knurl"/><circle cx="20" cy="20" r="15.6" class="lk-well"/><path d="${arc(-135, 135, 13.4)}" class="lk-track"/>${frac > 0.003 ? `<path d="${arc(-135, a, 13.4)}" class="lk-val"/>` : ''}<circle cx="20" cy="20" r="10.4" class="lk-cap"/><line x1="${qx.toFixed(2)}" y1="${qy.toFixed(2)}" x2="${px2.toFixed(2)}" y2="${py2.toFixed(2)}" class="lk-ptr"/>`;
+      } else {
+        svg.innerHTML = `<path d="${arc(-135, 135)}" class="ktrack"/>${frac > 0.003 ? `<path d="${arc(-135, a)}" class="kval"/>` : ''}<line x1="20" y1="20" x2="${px.toFixed(2)}" y2="${py.toFixed(2)}" class="kptr"/>`;
+      }
       kv.textContent = fmtv(value);
     };
     const set = (v, fin) => { v = Math.max(min, Math.min(max, Math.round(v / step) * step)); if (v === value && !fin) return; value = v; paint(); onSet(v, fin); };
@@ -90,6 +96,7 @@
     };
     svg.onwheel = (ev) => { ev.preventDefault(); set(value + (ev.deltaY < 0 ? step : -step), true); };
     svg.ondblclick = () => set(def, true);
+    window.addEventListener('skinchange', paint);
     paint();
     return box;
   }

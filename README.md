@@ -5,8 +5,7 @@ automation that evens out the phrases, keeps natural endings and tames loud cons
 engineer on the fader. See it before and after, then write it in one click.
 
 <p>
-  <img src="docs/screenshot-dark.png" alt="Vocal Trim, dark theme" width="460">
-  <img src="docs/screenshot-grey.png" alt="Vocal Trim, grey theme" width="460">
+  <img src="docs/screenshot.png" alt="Vocal Trim" width="900">
 </p>
 
 ## Features
